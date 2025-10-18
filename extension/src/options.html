@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>FactChecker - Настройки</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f8f9fa;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #e8eaed;
+    }
+
+    .logo {
+      font-size: 32px;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a73e8;
+      margin: 0;
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section h3 {
+      margin: 0 0 16px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #202124;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+      color: #5f6368;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="number"] {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .form-group input[type="text"]:focus,
+    .form-group input[type="number"]:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #e8eaed;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #1a73e8;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1557b0;
+    }
+
+    .btn-secondary {
+      background: #f1f3f4;
+      color: #5f6368;
+    }
+
+    .btn-secondary:hover {
+      background: #e8eaed;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #1a73e8;
+      border: 1px solid #1a73e8;
+    }
+
+    .btn-outline:hover {
+      background: #1a73e8;
+      color: white;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 16px 0;
+      font-weight: 500;
+    }
+
+    .message.success {
+      background: #e8f5e8;
+      color: #137333;
+      border: 1px solid #34a853;
+    }
+
+    .message.error {
+      background: #fce8e6;
+      color: #d93025;
+      border: 1px solid #ea4335;
+    }
+
+    .message.info {
+      background: #e3f2fd;
+      color: #1976d2;
+      border: 1px solid #2196f3;
+    }
+
+    .help-text {
+      font-size: 12px;
+      color: #5f6368;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">📊</div>
+      <h1 class="title">FactChecker - Настройки</h1>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div class="section">
+      <h3>🔗 Подключение к серверу</h3>
+      
+      <div class="form-group">
+        <label for="apiUrl">URL API сервера</label>
+        <input type="text" id="apiUrl" placeholder="http://localhost:8000">
+        <div class="help-text">Адрес вашего FactChecker API сервера</div>
+      </div>
+
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="enabled">
+          <label for="enabled">Включить проверку фактов</label>
+        </div>
+        <div class="help-text">Глобальное включение/отключение расширения</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>⚙️ Параметры анализа</h3>
+      
+      <div class="form-group">
+        <label for="maxClaims">Максимальное количество утверждений</label>
+        <input type="number" id="maxClaims" min="1" max="20" value="7">
+        <div class="help-text">Сколько утверждений проверять в выделенном тексте (1-20)</div>
+      </div>
+
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="showSources">
+          <label for="showSources">Показывать источники</label>
+        </div>
+        <div class="help-text">Отображать ссылки на источники в результатах</div>
+      </div>
+
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="enableCaching">
+          <label for="enableCaching">Включить кэширование</label>
+        </div>
+        <div class="help-text">Кэшировать результаты для ускорения повторных запросов</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="saveBtn" class="btn btn-primary">💾 Сохранить настройки</button>
+      <button id="testBtn" class="btn btn-outline">🔌 Проверить соединение</button>
+      <button id="resetBtn" class="btn btn-secondary">🔄 Сбросить</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

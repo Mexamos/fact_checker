@@ -1,0 +1,26 @@
+{
+  "name": "factchecker-extension",
+  "version": "1.0.0",
+  "description": "Браузерное расширение для проверки достоверности выделенного текста",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx --fix",
+    "package": "npm run build && zip -r factchecker-extension.zip dist/*"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.269",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.0",
+    "vite": "^5.2.0",
+    "vite-plugin-static-copy": "^1.0.0"
+  },
+  "dependencies": {
+    "webextension-polyfill": "^0.12.0"
+  }
+}

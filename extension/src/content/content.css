@@ -1,0 +1,104 @@
+/* Стили для Content Script FactChecker */
+
+.factchecker-selection-ui {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+
+.factchecker-tooltip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.factchecker-btn {
+  background: #1a73e8 !important;
+  color: white !important;
+  border: none !important;
+  padding: 6px 12px !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  font-size: 12px !important;
+  transition: background-color 0.2s !important;
+}
+
+.factchecker-btn:hover {
+  background: #1557b0 !important;
+}
+
+.factchecker-btn[data-action="close"] {
+  background: #5f6368 !important;
+  padding: 6px 8px !important;
+}
+
+.factchecker-btn[data-action="close"]:hover {
+  background: #3c4043 !important;
+}
+
+.factchecker-loading {
+  padding: 12px !important;
+  text-align: center !important;
+  color: #5f6368 !important;
+}
+
+.spinner {
+  font-size: 16px !important;
+  margin-bottom: 4px !important;
+}
+
+.factchecker-results {
+  max-width: 400px !important;
+}
+
+.confidence {
+  padding: 8px 12px !important;
+  margin-bottom: 12px !important;
+  border-radius: 4px !important;
+  text-align: center !important;
+  font-weight: 500 !important;
+}
+
+.claims {
+  margin-bottom: 12px !important;
+}
+
+.claim {
+  padding: 8px 0 !important;
+  border-bottom: 1px solid #e8eaed !important;
+}
+
+.claim:last-child {
+  border-bottom: none !important;
+}
+
+.claim-text {
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  margin-bottom: 4px !important;
+}
+
+.claim-evidence {
+  margin-top: 4px !important;
+}
+
+.evidence-link {
+  color: #1a73e8 !important;
+  text-decoration: none !important;
+  font-size: 11px !important;
+}
+
+.evidence-link:hover {
+  text-decoration: underline !important;
+}
+
+.actions {
+  text-align: right !important;
+  padding-top: 8px !important;
+  border-top: 1px solid #e8eaed !important;
+}
+
+.factchecker-error {
+  padding: 12px !important;
+  text-align: center !important;
+}

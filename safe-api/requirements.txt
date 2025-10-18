@@ -1,0 +1,42 @@
+# FastAPI и ASGI сервер
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# HTTP клиенты для API запросов
+httpx==0.25.2
+requests==2.31.0
+
+# Обработка данных
+pydantic==2.5.0
+python-multipart==0.0.6
+
+# SAFE - Search-Augmented Factuality Evaluator
+# Используем склонированный репозиторий в ../long-form-factuality/
+
+# Основные зависимости SAFE
+torch>=2.2.0
+transformers>=4.37.0
+numpy>=1.26.0
+scipy>=1.12.0
+sentence-transformers>=2.3.0
+spacy>=3.7.0
+nltk>=3.8.0
+scikit-learn>=1.4.0
+rank-bm25>=0.2.0
+tqdm>=4.66.0
+
+# Дополнительные утилиты
+tabulate>=0.9.0
+PyYAML>=6.0.0
+
+# Кэширование и хранение
+redis==5.0.1
+
+# Логирование
+structlog==23.2.0
+
+# CORS для браузерного расширения (встроенный в FastAPI)
+# python-cors не нужен - используется fastapi.middleware.cors
+
+# Переменные окружения
+python-dotenv==1.0.0
